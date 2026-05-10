@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MiCode Notes — 桌面小组件 Manifest 片段
+
+  用法：将下方两个 <receiver> 整块复制到主工程 AndroidManifest.xml 的
+       <application> ... </application> 内部（与其它组件并列）。
+
+  说明：
+  - android:name 使用相对包名 ".widget.NoteWidgetProvider_2x" / "_4x"，
+    要求 manifest 顶层的 package 仍为 net.micode.notes（与上游一致）。
+  - @string/app_widget2x2、app_widget4x4、widget_* 等须在 res/values 中定义。
+  - 此文件本身不是完整 Manifest，不可单独作为应用清单编译。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+
+        <!-- ▼▼▼ 从这里开始粘贴到主工程 <application> 内 ▼▼▼ -->
+
+        <receiver
+            android:name=".widget.NoteWidgetProvider_2x"
+            android:label="@string/app_widget2x2" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_DELETED" />
+                <action android:name="android.intent.action.PRIVACY_MODE_CHANGED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_2x_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.NoteWidgetProvider_4x"
+            android:label="@string/app_widget4x4" >
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_DELETED" />
+                <action android:name="android.intent.action.PRIVACY_MODE_CHANGED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_4x_info" />
+        </receiver>
+
+        <!-- ▲▲▲ 粘贴结束 ▲▲▲ -->
+
+    </application>
+
+</manifest>
